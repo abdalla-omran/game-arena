@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>Subway Runner - تحدي الأصدقاء</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #0b0f1a; color: #fff; text-align: center; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #141928; border-bottom: 1px solid #262e45; flex-wrap: wrap; gap: 8px; }
+    .btn { padding: 7px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn-green { background: #4caf50; color: #fff; }
+    .btn-blue { background: #2196f3; color: #fff; }
+    .btn-cyan { background: #00bcd4; color: #111; }
+    .btn-orange { background: #ff9800; color: #111; }
+    .btn-gray { background: #374151; color: #fff; }
+    #game-wrap { max-width: 420px; margin: 12px auto; }
+    canvas { background: #111827; border: 2px solid #2b3550; border-radius: 10px; display: block; margin: 0 auto; max-width: 100%; }
+    #challenge-box { background: #1e1e2e; padding: 12px; border-radius: 10px; max-width: 380px; margin: 12px auto; }
+    #challenge-chat { margin-top: 10px; border-top: 1px solid #333; padding-top: 10px; text-align: right; }
+    #chat-messages { height: 130px; overflow-y: auto; background: #141420; padding: 8px; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>🏃 Subway Runner</strong></div>
+    <div id="auth-area">
+      <span id="user-label" style="font-size:13px; color:#90caf9; margin-left:8px;">غير مسجل</span>
+      <button type="button" class="btn btn-blue" onclick="loginGoogle()">دخول جوجل</button>
+      <button type="button" class="btn btn-gray" onclick="loginGuest()">دخول ضيف</button>
+      <button type="button" class="btn btn-gray" onclick="logoutUser()">خروج</button>
+    </div>
+  </header>
+
+  <div id="game-wrap">
+    <!-- ضع كود أو Canvas لعبة Subway Runner هنا -->
+    <canvas id="gameCanvas" width="360" height="420"></canvas>
+    <div style="margin-top:8px;">
+      <button type="button" class="btn btn-cyan" onclick="finishRoundDemo()">إنهاء جولة تجريبية (سكور 150)</button>
+    </div>
+  </div>
+
+  <div id="challenge-box">
+    <h3 style="margin:0 0 8px;">تحدي الأصدقاء بالـ ID</h3>
+    <div style="display:flex; gap:6px; justify-content:center; margin-bottom:8px;">
+      <button type="button" class="btn btn-green" onclick="createChallenge()">إنشاء تحدي</button>
+      <input id="challenge-input" type="text" placeholder="كود التحدي" style="padding:6px; border-radius:6px; border:1px solid #555; width:110px; text-align:center; text-transform:uppercase;" />
+      <button type="button" class="btn btn-blue" onclick="joinChallenge()">دخول</button>
+    </div>
+
+    <div id="challenge-status" style="font-size:13px; color:#ffd54f; margin-bottom:6px;">مش داخل في تحدي حالياً</div>
+    <div id="challenge-board" style="font-size:13px; text-align:right;"></div>
+
+    <div id="challenge-chat">
+      <div style="font-weight:bold; margin-bottom:6px; color:#90caf9;">💬 دردشة التحدي</div>
+      <div id="chat-messages"></div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input id="chat-input" type="text" placeholder="اكتب رسالتك..." style="flex:1; padding:7px; border-radius:6px; border:1px solid #555; background:#252538; color:#fff; font-size:13px;" onkeydown="if(event.key==='Enter')sendChallengeMessage()" />
+        <button type="button" class="btn btn-orange" onclick="startVoiceChatInput()">🎤</button>
+        <button type="button" class="btn btn-cyan" onclick="sendChallengeMessage()">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
